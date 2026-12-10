@@ -27,6 +27,20 @@ Full per-file results: [`results/results.tsv`](results/results.tsv). That is 28 
 
 ThermoRawFileParser and msconvert both write the NCE number into mzML as `MS:1000045 collision energy` with the unit `UO:0000266 electronvolt`. For example, scan 3 above becomes `value="20" unitName="electronvolt"`. Anything that reads the mzML/MGF therefore reports "20 eV" for what was set as 20 % NCE. The applied eV is only available from the raw trailer (`HCD Energy V:`).
 
+## NCE → applied voltage
+
+The textbook conversion `eV = NCE × m/z / 500` does **not** describe these files. `./run.sh data --scans` dumps every HCD scan (precursor m/z of the activated ion, charge, setting, applied V) to [`results/scans.tsv`](results/scans.tsv). [`fit_collision_energy.py`](fit_collision_energy.py) fits it, and the output is in [`results/fit.txt`](results/fit.txt). 13,853 scans:
+
+| Model | RMSE | median \|rel. error\| |
+|---|---|---|
+| `NCE × m/z / 500` | 15.1 V | 55 % |
+| `k × NCE × m/z / 500` (k = 1.44) | 12.0 V | 37 % |
+| `a + NCE × (b + c × m/z)` (a = 6.1 V, b = 0.368, c = 0.00116) | 1.9 V | 2.4 % |
+
+Measured/formula is about 2–3× below m/z 200, about 1.5× at m/z 200–400, and within ±10 % only above m/z 600. Above m/z 600 there is a residual NCE trend: about +5 % at NCE 15–20 and −6 % at NCE 60. The applied voltage has a fixed offset of about 6 V, and its NCE slope grows more slowly with m/z than `m/z / 500`. The affine model is empirical and still leaves outliers of up to tens of volts at high m/z and NCE.
+
+![Measured V vs NCE × m/z / 500, colored by m/z, with M2 curves per NCE](results/measured_vs_formula.svg)
+
 ## Reproduce
 
 Requires Python 3 (stdlib only) and Docker.
@@ -34,6 +48,9 @@ Requires Python 3 (stdlib only) and Docker.
 ```sh
 python fetch_samples.py data    # ~0.6 GB: range-reads members out of the Zenodo zips
 ./run.sh data > results/results.tsv
+./run.sh data --scans > results/scans.tsv
+python fit_collision_energy.py results/scans.tsv > results/fit.txt
+python plot_collision_energy.py results/scans.tsv results/measured_vs_formula.svg
 ```
 
 Zenodo rate-limits range requests (HTTP 429). The fetcher backs off and retries.

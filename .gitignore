@@ -1,3 +1,4 @@
 *.raw
 *.mzML
 data/
+__pycache__/

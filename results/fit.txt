@@ -1,0 +1,34 @@
+# 13853 HCD scans from results/scans.tsv
+
+M0 V = NCE*mz/500
+  all    n=13853  rmse= 15.11 V  max|err|= 33.01 V  median|rel|= 55.0%
+  z=0    n= 9582  rmse= 15.93 V  max|err|= 25.88 V  median|rel|= 57.0%
+  z=1    n= 3557  rmse= 13.28 V  max|err|= 25.86 V  median|rel|= 44.8%
+  z=2    n=  665  rmse= 12.26 V  max|err|= 33.01 V  median|rel|= 54.0%
+  z=4    n=   28  rmse= 10.52 V  max|err|= 24.90 V  median|rel|= 20.7%
+  z=5    n=   14  rmse=  7.37 V  max|err|= 13.96 V  median|rel|=  6.7%
+
+M1 V = k*NCE*mz/500
+  all    n=13853  rmse= 12.00 V  max|err|=118.72 V  median|rel|= 37.2%  k=1.4368
+  z=0    n= 9582  rmse= 10.15 V  max|err|= 83.83 V  median|rel|= 30.3%  k=1.7002
+  z=1    n= 3557  rmse= 12.16 V  max|err|= 61.70 V  median|rel|= 34.6%  k=1.1874
+  z=2    n=  665  rmse=  9.98 V  max|err|= 96.00 V  median|rel|= 37.0%  k=1.3974
+  z=4    n=   28  rmse=  3.46 V  max|err|=  6.27 V  median|rel|= 11.4%  k=0.7596
+  z=5    n=   14  rmse=  3.16 V  max|err|=  3.76 V  median|rel|= 19.1%  k=0.7761
+
+M2 V = a + NCE*(b + c*mz)
+  all    n=13853  rmse=  1.87 V  max|err|= 49.29 V  median|rel|=  2.4%  a=6.147 b=0.3677 c=0.001157
+  z=0    n= 9582  rmse=  0.76 V  max|err|= 16.70 V  median|rel|=  1.0%  a=6.243 b=0.3917 c=0.001059
+  z=1    n= 3557  rmse=  2.43 V  max|err|= 40.28 V  median|rel|=  4.3%  a=6.036 b=0.3401 c=0.001251
+  z=2    n=  665  rmse=  1.29 V  max|err|= 15.88 V  median|rel|=  2.8%  a=6.018 b=0.2993 c=0.001081
+  z=4    n=   28  rmse=  1.78 V  max|err|=  3.17 V  median|rel|=  5.0%  a=5.341 b=0.4285 c=0.000474
+  z=5    n=   14  rmse=  0.03 V  max|err|=  0.05 V  median|rel|=  0.1%  a=5.795 b=0.2904 c=0.000535
+
+Measured V / (NCE*mz/500), median [min-max], by m/z bin and NCE (all charges)
+  m/z                      NCE 15              NCE 20              NCE 30              NCE 40              NCE 45              NCE 60              NCE 75
+     0-200       2.87 [2.29-3.50]    3.15 [1.96-4.64]    2.24 [1.71-2.75]    2.56 [1.66-3.69]    2.23 [1.84-2.59]    2.35 [1.47-3.37]    2.12 [1.84-2.31]
+   200-400       1.68 [1.43-2.42]    1.82 [1.04-2.40]    1.38 [1.19-1.97]    1.59 [1.05-1.97]    1.33 [1.02-1.80]    1.44 [0.96-1.82]                   -
+   400-600       1.30 [1.07-1.49]    1.23 [0.86-1.46]    1.10 [0.77-1.20]    1.13 [0.83-1.24]    1.06 [0.99-1.14]    1.02 [0.68-1.17]                   -
+   600-800       1.14 [0.90-1.20]    1.08 [0.83-1.19]    1.01 [0.79-1.03]    0.99 [0.98-1.05]    0.98 [0.94-0.98]    0.94 [0.68-1.01]                   -
+   800-1000      1.10 [1.08-1.13]    1.04 [1.00-1.07]    0.98 [0.94-1.00]    0.97 [0.97-0.97]                   -    0.94 [0.88-0.95]                   -
+  1000-2000      1.04 [0.91-1.08]    1.00 [0.87-1.03]                   -                   -                   -    0.92 [0.79-0.93]                   -
