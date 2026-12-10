@@ -78,9 +78,33 @@ The per-stage residual table is at the end of [`results/fit.txt`](results/fit.tx
 - **z = 1 is not affine.** Its own fit leaves a median residual of +2.6 V below m/z 200, −1.8 V at m/z 400–600 and +4.6 V above m/z 1000. Above m/z 1000, measured/(NCE·m/z/500) is 1.00, so the textbook formula holds there.
 - **The very high m/z precursors are singly charged.** Of the 45 MS2 scans above m/z 1000, 39 are z = 1. The other 6 are two z = 2 precursors from one negative-mode file, m/z 1047.39 and 1320.93. The largest residuals (+12 to +49 V, m/z 1370–1905) all come from z = 1 ions. The two z = 2 precursors receive less than the formula gives: 0.80–0.94 of `NCE·m/z/500`, against about 1.0 for z = 1 at the same m/z. This fits a charge-dependent reduction, but it rests on two precursors.
 
+### Annotated scans only
+
+Many scans never become a library spectrum: blanks, unmatched features, and precursors that failed validation. To exclude them, `filter_annotated_scans.py` keeps only the raw scans listed in the `usi`/`source_scan_usi` columns of the validated MSnLib v8 MS2 table ([Zenodo 10.5281/zenodo.23492315](https://doi.org/10.5281/zenodo.23492315), `msnlib_ms2.parquet`). Every row of that table passed SMILES, formula, adduct and peak checks. Merged spectra keep all their source scans, so MS3+ scans of annotated precursor trees stay in.
+
+This keeps 5,915 of the 13,853 scans, from 27 of the 28 files (`enammol_5004_B4_negative` has no annotated spectra). Output: [`results/scans_annotated.tsv`](results/scans_annotated.tsv) and [`results/fit_annotated.txt`](results/fit_annotated.txt).
+
+| M2 fit | n | a (V) | b | c | RMSE |
+|---|---|---|---|---|---|
+| all | 5915 | 6.22 | 0.367 | 0.00117 | 1.68 V |
+| MS2 | 714 | 5.89 | 0.207 | 0.00149 | 2.64 V |
+| MS2 z = 1 | 672 | 5.91 | 0.200 | 0.00150 | 2.60 V |
+| MS2 z = 0 | 42 | 5.78 | 0.387 | 0.00097 | 1.38 V |
+| MS3 | 2718 | 6.28 | 0.381 | 0.00110 | 1.03 V |
+| MS4 | 2265 | 6.33 | 0.396 | 0.00102 | 0.60 V |
+| MS5 | 218 | 6.43 | 0.395 | 0.00100 | 0.74 V |
+
+- **Every annotated precursor is singly charged.** The library contains only charge ±1 (336,765 positive, 223,252 negative). None of the annotated MS2 scans has an instrument-assigned z ≥ 2. The z = 2, 4 and 5 MS2 scans above all belong to unannotated precursors.
+- **The highest-m/z annotated precursors are adducts of real molecules with z = 1.** These are 15 MS2 scans above m/z 1000: NCGC00385128-01 [M+NH4]+ at m/z 1370.69, and iodixanol [M+Cl]− at m/z 1584.68 and [M+FA]− at m/z 1594.71. The m/z 1904.82 precursor is not annotated. At these m/z, measured/(NCE·m/z/500) is 0.92–1.04, so the textbook formula holds. The affine fit's large residuals there (p95 +28.5 V for MS2 above m/z 600) come from the fit bending away from the data, not from mis-charged ions.
+- **The conclusions do not change.** The offset is about 6 V, MS3+ is tight (RMSE 0.6–1.0 V), and MS2 has a smaller NCE term than MS3+. Dropping unannotated scans removes the z ≥ 2 cases but not the MS2 scatter.
+
+![Annotated scans: measured V vs NCE × m/z / 500](results/measured_vs_formula_annotated.svg)
+
+![Annotated scans: measured V vs precursor m/z](results/ce_vs_mz_annotated.svg)
+
 ## Reproduce
 
-Requires Python 3 (stdlib only) and Docker.
+Requires Python 3 (stdlib only) and Docker. The annotated-scan filter also needs the [duckdb](https://duckdb.org) CLI.
 
 ```sh
 python fetch_samples.py data    # ~0.6 GB: range-reads members out of the Zenodo zips
@@ -89,6 +113,11 @@ python fetch_samples.py data    # ~0.6 GB: range-reads members out of the Zenodo
 python fit_collision_energy.py results/scans.tsv > results/fit.txt
 python plot_collision_energy.py results/scans.tsv results/measured_vs_formula.svg
 python plot_ce_vs_mz.py results/scans.tsv results/ce_vs_mz.svg
+curl -L -o data/msnlib_ms2.parquet https://zenodo.org/api/records/23492315/files/msnlib_ms2.parquet/content
+python filter_annotated_scans.py data/msnlib_ms2.parquet results/scans.tsv results/scans_annotated.tsv
+python fit_collision_energy.py results/scans_annotated.tsv > results/fit_annotated.txt
+python plot_collision_energy.py results/scans_annotated.tsv results/measured_vs_formula_annotated.svg
+python plot_ce_vs_mz.py results/scans_annotated.tsv results/ce_vs_mz_annotated.svg
 ```
 
 Zenodo rate-limits range requests (HTTP 429). The fetcher backs off and retries.
