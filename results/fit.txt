@@ -1,52 +1,72 @@
 # 13853 HCD scans from results/scans.tsv
 
 M0 V = NCE*mz/500
-  all    n=13853  rmse= 15.11 V  max|err|= 33.01 V  median|rel|= 55.0%
-  z=0    n= 9582  rmse= 15.93 V  max|err|= 25.88 V  median|rel|= 57.0%
-  z=1    n= 3557  rmse= 13.28 V  max|err|= 25.86 V  median|rel|= 44.8%
-  z=2    n=  665  rmse= 12.26 V  max|err|= 33.01 V  median|rel|= 54.0%
-  z=4    n=   28  rmse= 10.52 V  max|err|= 24.90 V  median|rel|= 20.7%
-  z=5    n=   14  rmse=  7.37 V  max|err|= 13.96 V  median|rel|=  6.7%
-  MS2    n= 2008  rmse=  8.68 V  max|err|= 33.01 V  median|rel|= 24.2%
-  MS3    n= 6722  rmse= 15.00 V  max|err|= 25.88 V  median|rel|= 53.4%
-  MS4    n= 4767  rmse= 17.10 V  max|err|= 25.86 V  median|rel|= 63.0%
-  MS5    n=  356  rmse= 17.19 V  max|err|= 22.60 V  median|rel|= 50.7%
+  all      n=13853  rmse= 15.11 V  max|err|= 33.01 V  median|rel|= 55.0%
+  z=0      n= 9582  rmse= 15.93 V  max|err|= 25.88 V  median|rel|= 57.0%
+  z=1      n= 3557  rmse= 13.28 V  max|err|= 25.86 V  median|rel|= 44.8%
+  z=2      n=  665  rmse= 12.26 V  max|err|= 33.01 V  median|rel|= 54.0%
+  z=4      n=   28  rmse= 10.52 V  max|err|= 24.90 V  median|rel|= 20.7%
+  z=5      n=   14  rmse=  7.37 V  max|err|= 13.96 V  median|rel|=  6.7%
+  MS2      n= 2008  rmse=  8.68 V  max|err|= 33.01 V  median|rel|= 24.2%
+  MS3      n= 6722  rmse= 15.00 V  max|err|= 25.88 V  median|rel|= 53.4%
+  MS4      n= 4767  rmse= 17.10 V  max|err|= 25.86 V  median|rel|= 63.0%
+  MS5      n=  356  rmse= 17.19 V  max|err|= 22.60 V  median|rel|= 50.7%
+  MS2 z=0  n=  238  rmse= 12.39 V  max|err|= 25.65 V  median|rel|= 50.1%
+  MS2 z=1  n= 1530  rmse=  7.73 V  max|err|= 22.55 V  median|rel|= 19.8%
+  MS2 z=2  n=  200  rmse=  9.77 V  max|err|= 33.01 V  median|rel|= 45.7%
+  MS2 z=4  n=   19  rmse= 11.77 V  max|err|= 24.90 V  median|rel|= 28.9%
+  MS2 z=5  n=   14  rmse=  7.37 V  max|err|= 13.96 V  median|rel|=  6.7%
 
 M0' V = NCE*mz/100
-  all    n=13853  rmse= 75.84 V  max|err|=933.19 V  median|rel|=124.9%
-  z=0    n= 9582  rmse= 58.75 V  max|err|=451.10 V  median|rel|=115.0%
-  z=1    n= 3557  rmse=109.30 V  max|err|=933.19 V  median|rel|=176.2%
-  z=2    n=  665  rmse= 65.32 V  max|err|=667.06 V  median|rel|=130.0%
-  z=4    n=   28  rmse=175.19 V  max|err|=334.88 V  median|rel|=503.4%
-  z=5    n=   14  rmse=125.74 V  max|err|=217.01 V  median|rel|=421.3%
-  MS2    n= 2008  rmse=143.68 V  max|err|=933.19 V  median|rel|=283.0%
-  MS3    n= 6722  rmse= 66.76 V  max|err|=451.10 V  median|rel|=132.9%
-  MS4    n= 4767  rmse= 38.34 V  max|err|=287.51 V  median|rel|= 85.2%
-  MS5    n=  356  rmse= 59.35 V  max|err|=154.89 V  median|rel|=146.6%
+  all      n=13853  rmse= 75.84 V  max|err|=933.19 V  median|rel|=124.9%
+  z=0      n= 9582  rmse= 58.75 V  max|err|=451.10 V  median|rel|=115.0%
+  z=1      n= 3557  rmse=109.30 V  max|err|=933.19 V  median|rel|=176.2%
+  z=2      n=  665  rmse= 65.32 V  max|err|=667.06 V  median|rel|=130.0%
+  z=4      n=   28  rmse=175.19 V  max|err|=334.88 V  median|rel|=503.4%
+  z=5      n=   14  rmse=125.74 V  max|err|=217.01 V  median|rel|=421.3%
+  MS2      n= 2008  rmse=143.68 V  max|err|=933.19 V  median|rel|=283.0%
+  MS3      n= 6722  rmse= 66.76 V  max|err|=451.10 V  median|rel|=132.9%
+  MS4      n= 4767  rmse= 38.34 V  max|err|=287.51 V  median|rel|= 85.2%
+  MS5      n=  356  rmse= 59.35 V  max|err|=154.89 V  median|rel|=146.6%
+  MS2 z=0  n=  238  rmse= 83.87 V  max|err|=302.62 V  median|rel|=149.7%
+  MS2 z=1  n= 1530  rmse=155.78 V  max|err|=933.19 V  median|rel|=301.0%
+  MS2 z=2  n=  200  rmse= 90.81 V  max|err|=667.06 V  median|rel|=171.5%
+  MS2 z=4  n=   19  rmse=175.41 V  max|err|=334.88 V  median|rel|=544.6%
+  MS2 z=5  n=   14  rmse=125.74 V  max|err|=217.01 V  median|rel|=421.3%
 
 M1 V = k*NCE*mz/500
-  all    n=13853  rmse= 12.00 V  max|err|=118.72 V  median|rel|= 37.2%  k=1.4368
-  z=0    n= 9582  rmse= 10.15 V  max|err|= 83.83 V  median|rel|= 30.3%  k=1.7002
-  z=1    n= 3557  rmse= 12.16 V  max|err|= 61.70 V  median|rel|= 34.6%  k=1.1874
-  z=2    n=  665  rmse=  9.98 V  max|err|= 96.00 V  median|rel|= 37.0%  k=1.3974
-  z=4    n=   28  rmse=  3.46 V  max|err|=  6.27 V  median|rel|= 11.4%  k=0.7596
-  z=5    n=   14  rmse=  3.16 V  max|err|=  3.76 V  median|rel|= 19.1%  k=0.7761
-  MS2    n= 2008  rmse=  8.45 V  max|err|= 41.54 V  median|rel|= 20.3%  k=1.0538
-  MS3    n= 6722  rmse=  9.91 V  max|err|= 70.80 V  median|rel|= 29.1%  k=1.5831
-  MS4    n= 4767  rmse=  7.82 V  max|err|= 84.88 V  median|rel|= 24.1%  k=2.1534
-  MS5    n=  356  rmse=  5.11 V  max|err|= 26.72 V  median|rel|= 10.9%  k=1.8691
+  all      n=13853  rmse= 12.00 V  max|err|=118.72 V  median|rel|= 37.2%  k=1.4368
+  z=0      n= 9582  rmse= 10.15 V  max|err|= 83.83 V  median|rel|= 30.3%  k=1.7002
+  z=1      n= 3557  rmse= 12.16 V  max|err|= 61.70 V  median|rel|= 34.6%  k=1.1874
+  z=2      n=  665  rmse=  9.98 V  max|err|= 96.00 V  median|rel|= 37.0%  k=1.3974
+  z=4      n=   28  rmse=  3.46 V  max|err|=  6.27 V  median|rel|= 11.4%  k=0.7596
+  z=5      n=   14  rmse=  3.16 V  max|err|=  3.76 V  median|rel|= 19.1%  k=0.7761
+  MS2      n= 2008  rmse=  8.45 V  max|err|= 41.54 V  median|rel|= 20.3%  k=1.0538
+  MS3      n= 6722  rmse=  9.91 V  max|err|= 70.80 V  median|rel|= 29.1%  k=1.5831
+  MS4      n= 4767  rmse=  7.82 V  max|err|= 84.88 V  median|rel|= 24.1%  k=2.1534
+  MS5      n=  356  rmse=  5.11 V  max|err|= 26.72 V  median|rel|= 10.9%  k=1.8691
+  MS2 z=0  n=  238  rmse= 10.23 V  max|err|= 27.06 V  median|rel|= 36.5%  k=1.3103
+  MS2 z=1  n= 1530  rmse=  7.53 V  max|err|= 29.07 V  median|rel|= 16.2%  k=1.0446
+  MS2 z=2  n=  200  rmse=  9.34 V  max|err|= 52.57 V  median|rel|= 39.2%  k=1.1234
+  MS2 z=4  n=   19  rmse=  2.60 V  max|err|=  3.55 V  median|rel|=  7.2%  k=0.7198
+  MS2 z=5  n=   14  rmse=  3.16 V  max|err|=  3.76 V  median|rel|= 19.1%  k=0.7761
 
 M2 V = a + NCE*(b + c*mz)
-  all    n=13853  rmse=  1.87 V  max|err|= 49.29 V  median|rel|=  2.4%  a=6.147 b=0.3677 c=0.001157
-  z=0    n= 9582  rmse=  0.76 V  max|err|= 16.70 V  median|rel|=  1.0%  a=6.243 b=0.3917 c=0.001059
-  z=1    n= 3557  rmse=  2.43 V  max|err|= 40.28 V  median|rel|=  4.3%  a=6.036 b=0.3401 c=0.001251
-  z=2    n=  665  rmse=  1.29 V  max|err|= 15.88 V  median|rel|=  2.8%  a=6.018 b=0.2993 c=0.001081
-  z=4    n=   28  rmse=  1.78 V  max|err|=  3.17 V  median|rel|=  5.0%  a=5.341 b=0.4285 c=0.000474
-  z=5    n=   14  rmse=  0.03 V  max|err|=  0.05 V  median|rel|=  0.1%  a=5.795 b=0.2904 c=0.000535
-  MS2    n= 2008  rmse=  3.11 V  max|err|= 29.40 V  median|rel|=  4.1%  a=5.804 b=0.2434 c=0.001399
-  MS3    n= 6722  rmse=  1.22 V  max|err|= 16.05 V  median|rel|=  1.6%  a=6.257 b=0.3821 c=0.001081
-  MS4    n= 4767  rmse=  0.70 V  max|err|=  5.86 V  median|rel|=  1.0%  a=6.283 b=0.3954 c=0.001021
-  MS5    n=  356  rmse=  1.02 V  max|err|=  5.50 V  median|rel|=  1.2%  a=6.406 b=0.3993 c=0.000964
+  all      n=13853  rmse=  1.87 V  max|err|= 49.29 V  median|rel|=  2.4%  a=6.147 b=0.3677 c=0.001157
+  z=0      n= 9582  rmse=  0.76 V  max|err|= 16.70 V  median|rel|=  1.0%  a=6.243 b=0.3917 c=0.001059
+  z=1      n= 3557  rmse=  2.43 V  max|err|= 40.28 V  median|rel|=  4.3%  a=6.036 b=0.3401 c=0.001251
+  z=2      n=  665  rmse=  1.29 V  max|err|= 15.88 V  median|rel|=  2.8%  a=6.018 b=0.2993 c=0.001081
+  z=4      n=   28  rmse=  1.78 V  max|err|=  3.17 V  median|rel|=  5.0%  a=5.341 b=0.4285 c=0.000474
+  z=5      n=   14  rmse=  0.03 V  max|err|=  0.05 V  median|rel|=  0.1%  a=5.795 b=0.2904 c=0.000535
+  MS2      n= 2008  rmse=  3.11 V  max|err|= 29.40 V  median|rel|=  4.1%  a=5.804 b=0.2434 c=0.001399
+  MS3      n= 6722  rmse=  1.22 V  max|err|= 16.05 V  median|rel|=  1.6%  a=6.257 b=0.3821 c=0.001081
+  MS4      n= 4767  rmse=  0.70 V  max|err|=  5.86 V  median|rel|=  1.0%  a=6.283 b=0.3954 c=0.001021
+  MS5      n=  356  rmse=  1.02 V  max|err|=  5.50 V  median|rel|=  1.2%  a=6.406 b=0.3993 c=0.000964
+  MS2 z=0  n=  238  rmse=  0.84 V  max|err|=  6.49 V  median|rel|=  1.0%  a=5.788 b=0.4013 c=0.000922
+  MS2 z=1  n= 1530  rmse=  2.54 V  max|err|= 24.43 V  median|rel|=  3.9%  a=5.902 b=0.2229 c=0.001452
+  MS2 z=2  n=  200  rmse=  1.45 V  max|err|=  7.31 V  median|rel|=  3.6%  a=5.893 b=0.2451 c=0.001231
+  MS2 z=4  n=   19  rmse=  0.02 V  max|err|=  0.05 V  median|rel|=  0.1%  a=5.823 b=-0.0776 c=0.001327
+  MS2 z=5  n=   14  rmse=  0.03 V  max|err|=  0.05 V  median|rel|=  0.1%  a=5.795 b=0.2904 c=0.000535
 
 Measured V / (NCE*mz/500), median [min-max], by m/z bin and NCE (all charges)
   m/z                      NCE 15              NCE 20              NCE 30              NCE 40              NCE 45              NCE 60              NCE 75

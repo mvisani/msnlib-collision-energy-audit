@@ -64,6 +64,20 @@ The remaining scatter is in MS2, not MS3+. The table fits M2 separately for each
 
 The per-stage residual table is at the end of [`results/fit.txt`](results/fit.txt).
 
+### MS2 by charge
+
+| MS2 charge | n | m/z | a (V) | b | c | RMSE |
+|---|---|---|---|---|---|---|
+| 0 (undetermined) | 238 | 125–622 | 5.79 | 0.401 | 0.00092 | 0.84 V |
+| 1 | 1530 | 117–1905 | 5.90 | 0.223 | 0.00145 | 2.54 V |
+| 2 | 200 | 117–1321 | 5.89 | 0.245 | 0.00123 | 1.45 V |
+| 4 (8 precursors, one file) | 19 | 524–646 | 5.82 | −0.078 | 0.00133 | 0.02 V |
+| 5 (3 precursors, one file) | 14 | 420–423 | 5.80 | 0.290 | 0.00054 | 0.03 V |
+
+- **The offset is the same for every charge.** It stays at 5.8–5.9 V; only the NCE terms change. The z = 4 and z = 5 fits cover only a few precursors in a narrow m/z range from one file. They describe those ions, not a charge law (z = 4 even has a negative b).
+- **z = 1 is not affine.** Its own fit leaves a median residual of +2.6 V below m/z 200, −1.8 V at m/z 400–600 and +4.6 V above m/z 1000. Above m/z 1000, measured/(NCE·m/z/500) is 1.00, so the textbook formula holds there.
+- **The very high m/z precursors are singly charged.** Of the 45 MS2 scans above m/z 1000, 39 are z = 1. The other 6 are two z = 2 precursors from one negative-mode file, m/z 1047.39 and 1320.93. The largest residuals (+12 to +49 V, m/z 1370–1905) all come from z = 1 ions. The two z = 2 precursors receive less than the formula gives: 0.80–0.94 of `NCE·m/z/500`, against about 1.0 for z = 1 at the same m/z. This fits a charge-dependent reduction, but it rests on two precursors.
+
 ## Reproduce
 
 Requires Python 3 (stdlib only) and Docker.

@@ -7,7 +7,8 @@ Compares the trailer "HCD Energy V" (applied volts) with:
   M0' V = NCE * m/z / 100                  (NCE = CE / (m/z) * 100, no free parameters)
   M1  V = k * NCE * m/z / 500              (fitted scale)
   M2  V = a + NCE * (b + c * m/z)          (fitted offset + affine m/z dependence)
-M1 and M2 are fitted on all scans, per precursor charge (0 = undetermined) and per MS stage.
+M1 and M2 are fitted on all scans, per precursor charge (0 = undetermined), per MS stage,
+and per charge within MS2.
 m/z is the activated ion's precursor m/z from the scan event (MS3+: the last stage).
 Also prints residuals of the all-scan M2 fit by MS stage and m/z bin.
 
@@ -78,8 +79,12 @@ def main(path):
     for r in rows:
         by_z[r[3]].append(r)
         by_stage[r[4]].append(r)
+    by_ms2_z = defaultdict(list)
+    for r in by_stage[2]:
+        by_ms2_z[r[3]].append(r)
     groups = ([("all", rows)] + [(f"z={z}", g) for z, g in sorted(by_z.items()) if len(g) >= 10]
-              + [(f"MS{o}", g) for o, g in sorted(by_stage.items()) if len(g) >= 10])
+              + [(f"MS{o}", g) for o, g in sorted(by_stage.items()) if len(g) >= 10]
+              + [(f"MS2 z={z}", g) for z, g in sorted(by_ms2_z.items()) if len(g) >= 10])
 
     print(f"# {len(rows)} HCD scans from {path}\n")
     for name, model in (("M0 V = NCE*mz/500", m0), ("M0' V = NCE*mz/100", m0_100),
@@ -87,7 +92,7 @@ def main(path):
         print(name)
         for label, g in groups:
             params, pred = model(g)
-            print(f"  {label:6} n={len(g):5}  {stats(g, pred)}" + (f"  {params}" if params else ""))
+            print(f"  {label:8} n={len(g):5}  {stats(g, pred)}" + (f"  {params}" if params else ""))
         print()
 
     print("Measured V / (NCE*mz/500), median [min-max], by m/z bin and NCE (all charges)")
