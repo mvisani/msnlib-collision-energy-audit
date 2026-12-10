@@ -8,6 +8,14 @@ M0 V = NCE*mz/500
   z=4    n=   28  rmse= 10.52 V  max|err|= 24.90 V  median|rel|= 20.7%
   z=5    n=   14  rmse=  7.37 V  max|err|= 13.96 V  median|rel|=  6.7%
 
+M0' V = NCE*mz/100
+  all    n=13853  rmse= 75.84 V  max|err|=933.19 V  median|rel|=124.9%
+  z=0    n= 9582  rmse= 58.75 V  max|err|=451.10 V  median|rel|=115.0%
+  z=1    n= 3557  rmse=109.30 V  max|err|=933.19 V  median|rel|=176.2%
+  z=2    n=  665  rmse= 65.32 V  max|err|=667.06 V  median|rel|=130.0%
+  z=4    n=   28  rmse=175.19 V  max|err|=334.88 V  median|rel|=503.4%
+  z=5    n=   14  rmse=125.74 V  max|err|=217.01 V  median|rel|=421.3%
+
 M1 V = k*NCE*mz/500
   all    n=13853  rmse= 12.00 V  max|err|=118.72 V  median|rel|= 37.2%  k=1.4368
   z=0    n= 9582  rmse= 10.15 V  max|err|= 83.83 V  median|rel|= 30.3%  k=1.7002

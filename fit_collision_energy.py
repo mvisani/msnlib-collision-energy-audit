@@ -4,6 +4,7 @@
 Input: per-scan TSV from `./run.sh DATA_DIR --scans` (default results/scans.tsv).
 Compares the trailer "HCD Energy V" (applied volts) with:
   M0  V = NCE * m/z / 500                  (textbook NCE conversion, no free parameters)
+  M0' V = NCE * m/z / 100                  (NCE = CE / (m/z) * 100, no free parameters)
   M1  V = k * NCE * m/z / 500              (fitted scale)
   M2  V = a + NCE * (b + c * m/z)          (fitted offset + affine m/z dependence)
 M1 and M2 are fitted per precursor charge (0 = undetermined) and on all scans.
@@ -48,6 +49,10 @@ def m0(rows):
     return None, [nce * mz / 500 for mz, nce, _, _ in rows]
 
 
+def m0_100(rows):
+    return None, [nce * mz / 100 for mz, nce, _, _ in rows]
+
+
 def m1(rows):
     (k,) = lstsq([[nce * mz / 500] for mz, nce, _, _ in rows], [v for *_, v, _ in rows])
     return f"k={k:.4f}", [k * nce * mz / 500 for mz, nce, _, _ in rows]
@@ -73,8 +78,8 @@ def main(path):
     groups = [("all", rows)] + [(f"z={z}", g) for z, g in sorted(by_z.items()) if len(g) >= 10]
 
     print(f"# {len(rows)} HCD scans from {path}\n")
-    for name, model in (("M0 V = NCE*mz/500", m0), ("M1 V = k*NCE*mz/500", m1),
-                        ("M2 V = a + NCE*(b + c*mz)", m2)):
+    for name, model in (("M0 V = NCE*mz/500", m0), ("M0' V = NCE*mz/100", m0_100),
+                        ("M1 V = k*NCE*mz/500", m1), ("M2 V = a + NCE*(b + c*mz)", m2)):
         print(name)
         for label, g in groups:
             params, pred = model(g)
