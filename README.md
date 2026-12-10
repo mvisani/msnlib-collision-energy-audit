@@ -43,8 +43,6 @@ Measured/formula is about 2–3× below m/z 200, about 1.5× at m/z 200–400, a
 
 The alternative form `NCE = CE / (m/z) × 100`, that is `CE = NCE × m/z / 100`, fits worse. It is 5× the textbook value and overpredicts every scan: measured/formula has a median of 0.45 and a range of 0.14–0.93. The median relative error is 125 % (RMSE 76 V, worst case 933 V), and only 0.08 % of scans fall within ±10 %.
 
-![Measured V vs NCE × m/z / 100, colored by m/z, with M2 curves per NCE](results/measured_vs_formula_div100.svg)
-
 The same data plotted against m/z, with the `/500` formula (dashed) and the M2 fit (solid) for each NCE:
 
 ![Measured V vs precursor m/z, colored by NCE, with formula and M2 lines](results/ce_vs_mz.svg)
@@ -59,7 +57,6 @@ python fetch_samples.py data    # ~0.6 GB: range-reads members out of the Zenodo
 ./run.sh data --scans > results/scans.tsv
 python fit_collision_energy.py results/scans.tsv > results/fit.txt
 python plot_collision_energy.py results/scans.tsv results/measured_vs_formula.svg
-python plot_collision_energy.py results/scans.tsv results/measured_vs_formula_div100.svg 100
 python plot_ce_vs_mz.py results/scans.tsv results/ce_vs_mz.svg
 ```
 
