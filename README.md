@@ -45,6 +45,10 @@ The alternative form `NCE = CE / (m/z) × 100`, that is `CE = NCE × m/z / 100`,
 
 ![Measured V vs NCE × m/z / 100, colored by m/z, with M2 curves per NCE](results/measured_vs_formula_div100.svg)
 
+The same data plotted against m/z, with the `/500` formula (dashed) and the M2 fit (solid) for each NCE:
+
+![Measured V vs precursor m/z, colored by NCE, with formula and M2 lines](results/ce_vs_mz.svg)
+
 ## Reproduce
 
 Requires Python 3 (stdlib only) and Docker.
@@ -56,6 +60,7 @@ python fetch_samples.py data    # ~0.6 GB: range-reads members out of the Zenodo
 python fit_collision_energy.py results/scans.tsv > results/fit.txt
 python plot_collision_energy.py results/scans.tsv results/measured_vs_formula.svg
 python plot_collision_energy.py results/scans.tsv results/measured_vs_formula_div100.svg 100
+python plot_ce_vs_mz.py results/scans.tsv results/ce_vs_mz.svg
 ```
 
 Zenodo rate-limits range requests (HTTP 429). The fetcher backs off and retries.
