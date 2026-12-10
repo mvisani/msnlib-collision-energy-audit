@@ -47,6 +47,23 @@ The same data plotted against m/z, with the `/500` formula (dashed) and the M2 f
 
 ![Measured V vs precursor m/z, colored by NCE, with formula and M2 lines](results/ce_vs_mz.svg)
 
+### By MS stage
+
+The remaining scatter is in MS2, not MS3+. The table fits M2 separately for each stage:
+
+| Stage | n | a (V) | b | c | RMSE |
+|---|---|---|---|---|---|
+| MS2 | 2008 | 5.80 | 0.243 | 0.00140 | 3.11 V |
+| MS3 | 6722 | 6.26 | 0.382 | 0.00108 | 1.22 V |
+| MS4 | 4767 | 6.28 | 0.395 | 0.00102 | 0.70 V |
+| MS5 | 356 | 6.41 | 0.399 | 0.00096 | 1.02 V |
+
+- **MS3+ fit tightly.** Residuals from the all-scan fit have an interquartile range of 0.65–1.2 V below m/z 400, and the coefficients barely change between stages. Most undetermined-charge scans (92 %) are MS3+, so the missing charge does not add noise.
+- **MS2 needs its own coefficients.** Its NCE term is smaller (b = 0.24 vs 0.38–0.40) and its m/z term is steeper. MS2 scans with z = 4–5 get 6–11 V less than the all-scan fit predicts, which suggests a charge correction in MS2 only.
+- **The low-m/z ratio spread is the offset, not noise.** Measured/formula = (a + b·NCE + c·NCE·m/z) / (NCE·m/z/500). This ratio grows steeply as m/z falls, so across m/z 80–200 it ranges from about 2 to more than 4× while the volts stay within about 1 V of the fit. MS3+ precursors are fragments at the lowest m/z, so they dominate that bin.
+
+The per-stage residual table is at the end of [`results/fit.txt`](results/fit.txt).
+
 ## Reproduce
 
 Requires Python 3 (stdlib only) and Docker.

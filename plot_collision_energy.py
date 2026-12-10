@@ -40,11 +40,11 @@ def sy(v):
 def main(src, out, divisor):
     global VMAX
     rows = load(src)
-    pts = sorted(((nce * mz / divisor, v, mz) for mz, nce, v, _ in rows), key=lambda p: p[2])  # high m/z on top
+    pts = sorted(((nce * mz / divisor, v, mz) for mz, nce, v, *_ in rows), key=lambda p: p[2])  # high m/z on top
     VMAX = next(t for t in (200, 500, 1000, 2000) if t >= max(max(p, v) for p, v, _ in pts))
-    a, b, c = lstsq([[1, nce, nce * mz] for mz, nce, _, _ in rows], [v for _, _, v, _ in rows])
+    a, b, c = lstsq([[1, nce, nce * mz] for mz, nce, *_ in rows], [v for _, _, v, *_ in rows])
     mz_range = {}
-    for mz, nce, _, _ in rows:
+    for mz, nce, *_ in rows:
         lo, hi = mz_range.get(nce, (mz, mz))
         mz_range[nce] = (min(lo, mz), max(hi, mz))
 

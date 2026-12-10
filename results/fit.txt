@@ -7,6 +7,10 @@ M0 V = NCE*mz/500
   z=2    n=  665  rmse= 12.26 V  max|err|= 33.01 V  median|rel|= 54.0%
   z=4    n=   28  rmse= 10.52 V  max|err|= 24.90 V  median|rel|= 20.7%
   z=5    n=   14  rmse=  7.37 V  max|err|= 13.96 V  median|rel|=  6.7%
+  MS2    n= 2008  rmse=  8.68 V  max|err|= 33.01 V  median|rel|= 24.2%
+  MS3    n= 6722  rmse= 15.00 V  max|err|= 25.88 V  median|rel|= 53.4%
+  MS4    n= 4767  rmse= 17.10 V  max|err|= 25.86 V  median|rel|= 63.0%
+  MS5    n=  356  rmse= 17.19 V  max|err|= 22.60 V  median|rel|= 50.7%
 
 M0' V = NCE*mz/100
   all    n=13853  rmse= 75.84 V  max|err|=933.19 V  median|rel|=124.9%
@@ -15,6 +19,10 @@ M0' V = NCE*mz/100
   z=2    n=  665  rmse= 65.32 V  max|err|=667.06 V  median|rel|=130.0%
   z=4    n=   28  rmse=175.19 V  max|err|=334.88 V  median|rel|=503.4%
   z=5    n=   14  rmse=125.74 V  max|err|=217.01 V  median|rel|=421.3%
+  MS2    n= 2008  rmse=143.68 V  max|err|=933.19 V  median|rel|=283.0%
+  MS3    n= 6722  rmse= 66.76 V  max|err|=451.10 V  median|rel|=132.9%
+  MS4    n= 4767  rmse= 38.34 V  max|err|=287.51 V  median|rel|= 85.2%
+  MS5    n=  356  rmse= 59.35 V  max|err|=154.89 V  median|rel|=146.6%
 
 M1 V = k*NCE*mz/500
   all    n=13853  rmse= 12.00 V  max|err|=118.72 V  median|rel|= 37.2%  k=1.4368
@@ -23,6 +31,10 @@ M1 V = k*NCE*mz/500
   z=2    n=  665  rmse=  9.98 V  max|err|= 96.00 V  median|rel|= 37.0%  k=1.3974
   z=4    n=   28  rmse=  3.46 V  max|err|=  6.27 V  median|rel|= 11.4%  k=0.7596
   z=5    n=   14  rmse=  3.16 V  max|err|=  3.76 V  median|rel|= 19.1%  k=0.7761
+  MS2    n= 2008  rmse=  8.45 V  max|err|= 41.54 V  median|rel|= 20.3%  k=1.0538
+  MS3    n= 6722  rmse=  9.91 V  max|err|= 70.80 V  median|rel|= 29.1%  k=1.5831
+  MS4    n= 4767  rmse=  7.82 V  max|err|= 84.88 V  median|rel|= 24.1%  k=2.1534
+  MS5    n=  356  rmse=  5.11 V  max|err|= 26.72 V  median|rel|= 10.9%  k=1.8691
 
 M2 V = a + NCE*(b + c*mz)
   all    n=13853  rmse=  1.87 V  max|err|= 49.29 V  median|rel|=  2.4%  a=6.147 b=0.3677 c=0.001157
@@ -31,6 +43,10 @@ M2 V = a + NCE*(b + c*mz)
   z=2    n=  665  rmse=  1.29 V  max|err|= 15.88 V  median|rel|=  2.8%  a=6.018 b=0.2993 c=0.001081
   z=4    n=   28  rmse=  1.78 V  max|err|=  3.17 V  median|rel|=  5.0%  a=5.341 b=0.4285 c=0.000474
   z=5    n=   14  rmse=  0.03 V  max|err|=  0.05 V  median|rel|=  0.1%  a=5.795 b=0.2904 c=0.000535
+  MS2    n= 2008  rmse=  3.11 V  max|err|= 29.40 V  median|rel|=  4.1%  a=5.804 b=0.2434 c=0.001399
+  MS3    n= 6722  rmse=  1.22 V  max|err|= 16.05 V  median|rel|=  1.6%  a=6.257 b=0.3821 c=0.001081
+  MS4    n= 4767  rmse=  0.70 V  max|err|=  5.86 V  median|rel|=  1.0%  a=6.283 b=0.3954 c=0.001021
+  MS5    n=  356  rmse=  1.02 V  max|err|=  5.50 V  median|rel|=  1.2%  a=6.406 b=0.3993 c=0.000964
 
 Measured V / (NCE*mz/500), median [min-max], by m/z bin and NCE (all charges)
   m/z                      NCE 15              NCE 20              NCE 30              NCE 40              NCE 45              NCE 60              NCE 75
@@ -40,3 +56,18 @@ Measured V / (NCE*mz/500), median [min-max], by m/z bin and NCE (all charges)
    600-800       1.14 [0.90-1.20]    1.08 [0.83-1.19]    1.01 [0.79-1.03]    0.99 [0.98-1.05]    0.98 [0.94-0.98]    0.94 [0.68-1.01]                   -
    800-1000      1.10 [1.08-1.13]    1.04 [1.00-1.07]    0.98 [0.94-1.00]    0.97 [0.97-0.97]                   -    0.94 [0.88-0.95]                   -
   1000-2000      1.04 [0.91-1.08]    1.00 [0.87-1.03]                   -                   -                   -    0.92 [0.79-0.93]                   -
+
+Residuals of the all-scan M2 fit (measured - predicted, V), by MS stage and m/z bin
+  stage m/z           n  median    IQR      p5     p95
+  MS2      0-200    380   -0.37   1.48   -4.99   +0.10
+  MS2    200-400    824   -1.47   1.68   -5.31   -0.52
+  MS2    400-600    465   -2.35   3.17   -7.19   -0.99
+  MS2    600-2000   339   +1.45   3.73   -0.73  +12.41
+  MS3      0-200   3984   +0.42   0.73   -1.39   +1.49
+  MS3    200-400   2513   +0.01   1.23   -1.93   +1.09
+  MS3    400-600    204   -0.69   1.56   -3.39   +0.69
+  MS3    600-2000    21   +2.88   7.34   -0.47  +12.82
+  MS4      0-200   4113   +0.48   0.65   -0.48   +1.47
+  MS4    200-400    651   +0.08   1.03   -1.20   +1.33
+  MS5      0-200    282   +0.11   1.01   -0.55   +1.11
+  MS5    200-400     74   -0.32   1.21   -1.59   +1.33

@@ -7,8 +7,9 @@ Compares the trailer "HCD Energy V" (applied volts) with:
   M0' V = NCE * m/z / 100                  (NCE = CE / (m/z) * 100, no free parameters)
   M1  V = k * NCE * m/z / 500              (fitted scale)
   M2  V = a + NCE * (b + c * m/z)          (fitted offset + affine m/z dependence)
-M1 and M2 are fitted per precursor charge (0 = undetermined) and on all scans.
+M1 and M2 are fitted on all scans, per precursor charge (0 = undetermined) and per MS stage.
 m/z is the activated ion's precursor m/z from the scan event (MS3+: the last stage).
+Also prints residuals of the all-scan M2 fit by MS stage and m/z bin.
 
 Usage: python fit_collision_energy.py [SCANS_TSV]
 """
@@ -18,6 +19,7 @@ import sys
 from collections import defaultdict
 
 MZ_BINS = [(0, 200), (200, 400), (400, 600), (600, 800), (800, 1000), (1000, 2000)]
+STAGE_MZ_BINS = [(0, 200), (200, 400), (400, 600), (600, 2000)]
 
 
 def load(path):
@@ -26,7 +28,7 @@ def load(path):
         for r in csv.DictReader(f, delimiter="\t"):
             mz, nce, v = float(r["precursor_mz"]), float(r["setting"]), float(r["volts"])
             if mz > 0 and nce > 0 and v > 0:  # NaN compares False and is dropped too
-                rows.append((mz, nce, v, int(r["charge"])))
+                rows.append((mz, nce, v, int(r["charge"]), int(r["ms_order"])))
     return rows
 
 
@@ -46,36 +48,38 @@ def lstsq(X, y):
 
 
 def m0(rows):
-    return None, [nce * mz / 500 for mz, nce, _, _ in rows]
+    return None, [nce * mz / 500 for mz, nce, *_ in rows]
 
 
 def m0_100(rows):
-    return None, [nce * mz / 100 for mz, nce, _, _ in rows]
+    return None, [nce * mz / 100 for mz, nce, *_ in rows]
 
 
 def m1(rows):
-    (k,) = lstsq([[nce * mz / 500] for mz, nce, _, _ in rows], [v for *_, v, _ in rows])
-    return f"k={k:.4f}", [k * nce * mz / 500 for mz, nce, _, _ in rows]
+    (k,) = lstsq([[nce * mz / 500] for mz, nce, *_ in rows], [v for _, _, v, *_ in rows])
+    return f"k={k:.4f}", [k * nce * mz / 500 for mz, nce, *_ in rows]
 
 
 def m2(rows):
-    a, b, c = lstsq([[1, nce, nce * mz] for mz, nce, _, _ in rows], [v for *_, v, _ in rows])
-    return f"a={a:.3f} b={b:.4f} c={c:.6f}", [a + nce * (b + c * mz) for mz, nce, _, _ in rows]
+    a, b, c = lstsq([[1, nce, nce * mz] for mz, nce, *_ in rows], [v for _, _, v, *_ in rows])
+    return f"a={a:.3f} b={b:.4f} c={c:.6f}", [a + nce * (b + c * mz) for mz, nce, *_ in rows]
 
 
 def stats(rows, pred):
-    err = [p - v for (_, _, v, _), p in zip(rows, pred)]
-    rel = [abs(e) / v for e, (_, _, v, _) in zip(err, rows)]
+    err = [p - v for (_, _, v, *_), p in zip(rows, pred)]
+    rel = [abs(e) / v for e, (_, _, v, *_) in zip(err, rows)]
     rmse = (sum(e * e for e in err) / len(err)) ** 0.5
     return f"rmse={rmse:6.2f} V  max|err|={max(map(abs, err)):6.2f} V  median|rel|={statistics.median(rel):6.1%}"
 
 
 def main(path):
     rows = load(path)
-    by_z = defaultdict(list)
+    by_z, by_stage = defaultdict(list), defaultdict(list)
     for r in rows:
         by_z[r[3]].append(r)
-    groups = [("all", rows)] + [(f"z={z}", g) for z, g in sorted(by_z.items()) if len(g) >= 10]
+        by_stage[r[4]].append(r)
+    groups = ([("all", rows)] + [(f"z={z}", g) for z, g in sorted(by_z.items()) if len(g) >= 10]
+              + [(f"MS{o}", g) for o, g in sorted(by_stage.items()) if len(g) >= 10])
 
     print(f"# {len(rows)} HCD scans from {path}\n")
     for name, model in (("M0 V = NCE*mz/500", m0), ("M0' V = NCE*mz/100", m0_100),
@@ -88,10 +92,10 @@ def main(path):
 
     print("Measured V / (NCE*mz/500), median [min-max], by m/z bin and NCE (all charges)")
     ratios = defaultdict(list)
-    for mz, nce, v, _ in rows:
+    for mz, nce, v, *_ in rows:
         b = next(b for b in MZ_BINS if b[0] <= mz < b[1])
         ratios[b, nce].append(v / (nce * mz / 500))
-    nces = sorted({nce for _, nce, _, _ in rows})
+    nces = sorted({nce for _, nce, *_ in rows})
     print("  m/z        " + "".join(f"{f'NCE {n:g}':>20}" for n in nces))
     for b in MZ_BINS:
         cells = []
@@ -99,6 +103,21 @@ def main(path):
             x = ratios.get((b, n))
             cells.append(f"{statistics.median(x):.2f} [{min(x):.2f}-{max(x):.2f}]" if x and len(x) >= 3 else "-")
         print(f"  {b[0]:4}-{b[1]:<5} " + "".join(f"{c:>20}" for c in cells))
+
+    print("\nResiduals of the all-scan M2 fit (measured - predicted, V), by MS stage and m/z bin")
+    _, pred = m2(rows)
+    res = defaultdict(list)
+    for (mz, _, v, _, order), p in zip(rows, pred):
+        b = next(b for b in STAGE_MZ_BINS if b[0] <= mz < b[1])
+        res[order, b].append(v - p)
+    print(f"  {'stage':5} {'m/z':9} {'n':>5} {'median':>7} {'IQR':>6} {'p5':>7} {'p95':>7}")
+    for (order, b), x in sorted(res.items()):
+        if len(x) < 10:
+            continue
+        x.sort()
+        n = len(x)
+        print(f"  MS{order:<3} {b[0]:4}-{b[1]:<4} {n:5} {statistics.median(x):+7.2f} "
+              f"{x[n * 3 // 4] - x[n // 4]:6.2f} {x[n // 20]:+7.2f} {x[n * 19 // 20]:+7.2f}")
 
 
 if __name__ == "__main__":

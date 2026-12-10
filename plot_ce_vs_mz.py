@@ -16,15 +16,15 @@ W, H, L, R, T, B = 760, 600, 70, 130, 40, 60
 
 def main(src, out):
     rows = load(src)
-    a, b, c = lstsq([[1, nce, nce * mz] for mz, nce, _, _ in rows], [v for _, _, v, _ in rows])
-    nces = sorted({nce for _, nce, _, _ in rows})
+    a, b, c = lstsq([[1, nce, nce * mz] for mz, nce, *_ in rows], [v for _, _, v, *_ in rows])
+    nces = sorted({nce for _, nce, *_ in rows})
     col = {n: CURVE_COLORS[i % len(CURVE_COLORS)] for i, n in enumerate(nces)}
     mz_range = {}
-    for mz, nce, _, _ in rows:
+    for mz, nce, *_ in rows:
         lo, hi = mz_range.get(nce, (mz, mz))
         mz_range[nce] = (min(lo, mz), max(hi, mz))
     xmax = 200 * -(-max(mz for mz, *_ in rows) // 200)
-    ymax = 20 * -(-max(v for _, _, v, _ in rows) // 20)
+    ymax = 20 * -(-max(v for _, _, v, *_ in rows) // 20)
 
     def sx(mz):
         return L + mz / xmax * (W - L - R)
@@ -43,7 +43,7 @@ def main(src, out):
     # rare settings last so they stay visible
     s.append('<g fill-opacity="0.45">')
     counts = {n: sum(1 for r in rows if r[1] == n) for n in nces}
-    for mz, nce, v, _ in sorted(rows, key=lambda r: -counts[r[1]]):
+    for mz, nce, v, *_ in sorted(rows, key=lambda r: -counts[r[1]]):
         s.append(f'<circle cx="{sx(mz):.1f}" cy="{sy(v):.1f}" r="2" fill="{col[nce]}"/>')
     s.append("</g>")
     for n in nces:
